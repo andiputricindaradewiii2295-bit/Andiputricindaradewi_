@@ -1,18 +1,375 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Website Pertamaku</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Laboratorium maya Hukum Ohm untuk siswa SMP. Simulasikan tegangan, hambatan, kuat arus, dan amati grafik secara interaktif.">
+  <title>OhmLab — Laboratorium Maya Hukum Ohm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#102a43; --navy-2:#183b56; --blue:#2878d0; --cyan:#42c6d5;
+      --mint:#dff7f3; --bg:#f4f8fc; --surface:#fff; --ink:#243b53;
+      --muted:#627d98; --line:#e2eaf2; --orange:#f4a340; --red:#d95757;
+      --shadow:0 12px 32px rgba(16,42,67,.07); --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;line-height:1.6}
+    button,input{font:inherit}
+    .topbar{background:var(--navy);color:#fff;padding:15px 5.5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#70e0b7);display:grid;place-items:center;color:var(--navy);font-size:21px}
+    .topbar small{color:#c5d7e8;font-size:12px}
+    .hero{padding:54px 5.5% 46px;background:radial-gradient(circle at 85% 25%,rgba(66,198,213,.18),transparent 24%),linear-gradient(120deg,#102a43,#17496a);color:#fff;position:relative;overflow:hidden}
+    .hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:35px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#8de3df;font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+    h1{font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-2px;margin:13px 0 17px}
+    .hero p{max-width:650px;color:#d2e2ef;margin:0;font-size:15px}
+    .hero-art{min-height:190px;display:grid;place-items:center}
+    .hero-art svg{width:min(100%,360px);height:auto;filter:drop-shadow(0 15px 22px rgba(0,0,0,.18))}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+    .hero-tags span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:30px;padding:7px 12px;font-size:11px;color:#e3f2fb}
+    main{max-width:1180px;margin:0 auto;padding:34px 5.5% 70px}
+    .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:10px 0 18px}
+    .section-heading h2{margin:0;color:var(--navy);font-size:22px;letter-spacing:-.6px}
+    .section-heading p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .step{font-size:11px;font-weight:800;color:var(--blue);background:#e7f1fc;border-radius:30px;padding:7px 11px;white-space:nowrap}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:23px}
+    .intro-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
+    .formula-card{background:linear-gradient(135deg,#eaf8f8,#eef5ff);border:1px solid #d8eeee;border-radius:17px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .formula-card strong{display:block;color:var(--navy);font-size:13px}
+    .formula{font-size:34px;font-weight:800;color:var(--blue);letter-spacing:-1px;margin-top:3px}
+    .formula small{font-size:14px;color:var(--muted);font-weight:600}
+    .formula-note{font-size:12px;color:var(--muted);max-width:180px}
+    .concept-points{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+    .concept-point{background:#f7fafd;border:1px solid var(--line);border-radius:13px;padding:12px}
+    .concept-point b{display:block;color:var(--navy);font-size:13px}
+    .concept-point span{font-size:11px;color:var(--muted)}
+    .symbol{width:30px;height:30px;border-radius:10px;background:#e7f1fc;color:var(--blue);display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+    .safety-note{background:#fff8e9;border:1px solid #f7e4bd;border-radius:16px;padding:17px}
+    .safety-note b{color:#895b16;font-size:13px}
+    .safety-note p{margin:6px 0 0;font-size:12px;color:#806b4b}
+    .lab-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:stretch}
+    .control-card h3,.visual-card h3,.quiz-card h3{margin:0 0 5px;color:var(--navy);font-size:17px}
+    .subtext{font-size:12px;color:var(--muted);margin:0 0 20px}
+    .field{margin:18px 0}
+    .field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .field label{font-size:13px;font-weight:700;color:var(--ink)}
+    .unit{font-size:11px;color:var(--muted);font-weight:700;background:#f0f4f8;padding:4px 8px;border-radius:7px}
+    .number-wrap{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:.2s}
+    .number-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(40,120,208,.1)}
+    .number-wrap input{border:0;outline:0;padding:12px 13px;width:100%;min-width:0;color:var(--navy);font-weight:700;font-size:16px}
+    .number-wrap span{padding:0 13px;color:var(--muted);font-size:12px;font-weight:700}
+    input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer;margin:11px 0 0}
+    .range-labels{display:flex;justify-content:space-between;color:#8a9bad;font-size:10px}
+    .error{font-size:11px;color:var(--red);min-height:16px;margin-top:5px}
+    .primary-btn{border:0;border-radius:12px;padding:12px 17px;background:var(--blue);color:#fff;font-weight:800;font-size:13px;cursor:pointer;transition:.2s}
+    .primary-btn:hover{background:#1765b7;transform:translateY(-1px)}
+    .secondary-btn{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#fff;color:var(--navy);font-weight:700;font-size:12px;cursor:pointer}
+    .button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+    .result-strip{margin-top:18px;background:var(--navy);border-radius:15px;padding:17px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .result-strip span{font-size:11px;color:#bdd2e4;display:block}
+    .result-strip strong{font-size:28px;letter-spacing:-1px}
+    .result-strip em{font-style:normal;color:#9ce8df;font-size:12px;font-weight:700}
+    .visual-card{display:flex;flex-direction:column}
+    .circuit-wrap{background:#f5f9fd;border:1px solid var(--line);border-radius:15px;padding:12px;margin-top:8px}
+    .circuit-wrap svg{width:100%;height:auto;display:block}
+    .circuit-label{font-size:11px;color:var(--muted);text-align:center;margin:7px 0 0}
+    .live-values{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+    .live-value{padding:12px;background:#f7fafd;border:1px solid var(--line);border-radius:12px}
+    .live-value span{display:block;font-size:10px;color:var(--muted)}
+    .live-value b{color:var(--navy);font-size:17px}
+    .live-value small{font-size:10px;color:var(--muted)}
+    .graph-card{margin-top:18px}
+    .graph-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .graph-head h3{margin:0;color:var(--navy);font-size:17px}
+    .graph-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+    .graph-legend{font-size:11px;color:var(--blue);font-weight:700;white-space:nowrap}
+    canvas{width:100%;height:260px;display:block;margin-top:12px}
+    .graph-insight{background:#edf7ff;border-radius:12px;padding:12px 14px;color:#42627e;font-size:12px;margin-top:7px}
+    .explanation{margin-top:18px;background:linear-gradient(120deg,#e9f8f5,#f0f6ff);border:1px solid #d9eeeb;border-radius:17px;padding:19px}
+    .explanation h3{margin:0 0 7px;color:var(--navy);font-size:15px}
+    .explanation p{margin:0;color:#4e687e;font-size:13px}
+    .quiz-card{margin-top:34px}
+    .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px}
+    .quiz-progress{height:7px;background:#edf2f7;border-radius:10px;overflow:hidden;margin:13px 0 20px}
+    .quiz-progress div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .25s}
+    .question{font-size:15px;font-weight:800;color:var(--navy);margin:0 0 15px}
+    .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .option{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;font-size:12px;color:var(--ink);cursor:pointer;transition:.15s}
+    .option:hover{border-color:#91bce7;background:#f6faff}
+    .option.selected{border-color:var(--blue);background:#edf5ff}
+    .option.correct{border-color:#32a886;background:#eaf8f3}
+    .option.wrong{border-color:var(--red);background:#fff1f1}
+    .feedback{font-size:12px;padding:12px;border-radius:11px;margin-top:13px;display:none}
+    .feedback.show{display:block}
+    .feedback.good{background:#eaf8f3;color:#246d59}
+    .feedback.bad{background:#fff4e9;color:#8a5a20}
+    .quiz-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px}
+    .quiz-footer small{font-size:11px;color:var(--muted)}
+    .quiz-result{text-align:center;padding:22px 10px;display:none}
+    .quiz-result .score{font-size:42px;color:var(--blue);font-weight:800;letter-spacing:-2px}
+    .quiz-result p{font-size:13px;color:var(--muted)}
+    footer{background:#0c2237;color:#c1d2e0;padding:25px 5.5%;text-align:center;font-size:11px}
+    footer b{color:#fff}
+    @media(max-width:800px){.hero-inner,.intro-grid,.lab-grid{grid-template-columns:1fr}.hero{padding-top:40px}.hero-art{min-height:120px}.hero-art svg{max-width:250px}.safety-note{margin-top:0}}
+    @media(max-width:520px){.topbar{padding:12px 5%}.topbar small{display:none}.hero{padding:34px 5%}.hero-inner{gap:12px}main{padding:25px 4% 50px}.card{padding:17px}.section-heading h2{font-size:19px}.concept-points{gap:7px}.concept-point{padding:9px}.concept-point span{font-size:10px}.formula-card{align-items:flex-start;flex-direction:column}.formula-note{max-width:none}.options{grid-template-columns:1fr}.live-values{gap:6px}.live-value{padding:9px}.live-value b{font-size:15px}.quiz-top{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">Ω</div><span>OhmLab</span></div>
+    <small>LABORATORIUM MAYA IPA · SMP</small>
+  </header>
 
-  <h1>Selamat Datang!</h1>
-  <h2>Media Pembelajaran IPA</h2>
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">✦ Eksplorasi listrik interaktif</div>
+        <h1>Kenali Hukum Ohm,<br>uji rangkaiannya!</h1>
+        <p>Ubah tegangan dan hambatan, amati perubahan kuat arus, lalu buktikan hubungan ketiganya melalui simulasi dan grafik.</p>
+        <div class="hero-tags"><span>01 · Pelajari konsep</span><span>02 · Simulasikan</span><span>03 · Uji pemahaman</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 210" fill="none">
+          <rect x="30" y="42" width="300" height="126" rx="22" fill="#fff" fill-opacity=".08" stroke="#8DE3DF" stroke-opacity=".6"/>
+          <path d="M70 105H118M242 105H290" stroke="#9DE8E0" stroke-width="5" stroke-linecap="round"/>
+          <rect x="118" y="78" width="124" height="54" rx="12" fill="#F4A340"/>
+          <path d="M132 105l12-13 14 26 14-26 14 26 14-26 14 13" stroke="#173B56" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="70" cy="105" r="18" fill="#42C6D5"/><path d="M70 93v24M62 105h16" stroke="#102A43" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="290" cy="105" r="18" fill="#70E0B7"/><path d="M282 105h16" stroke="#102A43" stroke-width="3" stroke-linecap="round"/>
+          <path d="M180 42V22M180 168v20" stroke="#9DE8E0" stroke-width="2" stroke-dasharray="4 5"/>
+          <text x="180" y="17" fill="#D9F7F3" font-size="11" text-anchor="middle" font-family="Plus Jakarta Sans">RANGKAIAN SEDERHANA</text>
+          <text x="180" y="153" fill="#173B56" font-size="12" font-weight="800" text-anchor="middle" font-family="Plus Jakarta Sans">RESISTOR</text>
+        </svg>
+      </div>
+    </div>
+  </section>
 
-  <p>Nama: Andi Putri Cindara Dewi</p>
-  <P>Program Studi: Pedidikan IPA</p>
+  <main>
+    <section>
+      <div class="section-heading">
+        <div><h2>01. Pahami konsepnya</h2><p>Dasar hubungan tegangan, hambatan, dan kuat arus listrik.</p></div>
+        <span class="step">MATERI SINGKAT</span>
+      </div>
+      <div class="intro-grid">
+        <div class="card">
+          <div class="formula-card">
+            <div><strong>HUKUM OHM</strong><div class="formula">I = <small>V / R</small></div></div>
+            <div class="formula-note">Kuat arus sebanding dengan tegangan dan berbanding terbalik dengan hambatan, jika suhu dan kondisi penghantar tetap.</div>
+          </div>
+          <div class="concept-points">
+            <div class="concept-point"><div class="symbol">V</div><b>Tegangan</b><span>Beda potensial · Volt (V)</span></div>
+            <div class="concept-point"><div class="symbol">I</div><b>Kuat arus</b><span>Aliran muatan · Ampere (A)</span></div>
+            <div class="concept-point"><div class="symbol">R</div><b>Hambatan</b><span>Penghambat arus · Ohm (Ω)</span></div>
+          </div>
+        </div>
+        <aside class="safety-note"><b>💡 Ingat sebelum mencoba</b><p>Simulasi ini menggunakan model rangkaian ideal dengan satu resistor. Pada hambatan tetap, semakin besar tegangan maka semakin besar kuat arus. Pada tegangan tetap, semakin besar hambatan maka semakin kecil kuat arus.</p></aside>
+      </div>
+    </section>
 
-  <p>Ini adalah website pertama saya.</p>
+    <section style="margin-top:34px">
+      <div class="section-heading">
+        <div><h2>02. Mulai percobaan maya</h2><p>Atur nilai komponen dan amati hasilnya secara langsung.</p></div>
+        <span class="step">SIMULATOR</span>
+      </div>
+      <div class="lab-grid">
+        <div class="card control-card">
+          <h3>Atur variabel</h3><p class="subtext">Masukkan nilai atau geser pengatur berikut.</p>
+          <div class="field">
+            <div class="field-head"><label for="voltage">Tegangan sumber</label><span class="unit">Volt (V)</span></div>
+            <div class="number-wrap"><input id="voltage" type="number" min="0" max="24" step="0.5" value="12" inputmode="decimal"><span>V</span></div>
+            <input id="voltageRange" type="range" min="0" max="24" step="0.5" value="12" aria-label="Pengatur tegangan">
+            <div class="range-labels"><span>0 V</span><span>24 V</span></div><div class="error" id="voltageError" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="resistance">Hambatan resistor</label><span class="unit">Ohm (Ω)</span></div>
+            <div class="number-wrap"><input id="resistance" type="number" min="0.1" max="100" step="0.1" value="6" inputmode="decimal"><span>Ω</span></div>
+            <input id="resistanceRange" type="range" min="0.1" max="100" step="0.1" value="6" aria-label="Pengatur hambatan">
+            <div class="range-labels"><span>0,1 Ω</span><span>100 Ω</span></div><div class="error" id="resistanceError" aria-live="polite"></div>
+          </div>
+          <div class="button-row"><button class="primary-btn" id="runBtn">Jalankan simulasi ↗</button><button class="secondary-btn" id="resetBtn">Atur ulang</button></div>
+          <div class="result-strip"><div><span>KUAT ARUS TERHITUNG</span><strong id="currentResult">2,00 A</strong></div><em id="resultStatus">● Rangkaian aktif</em></div>
+        </div>
 
+        <div class="card visual-card">
+          <h3>Visualisasi rangkaian</h3><p class="subtext">Model rangkaian seri sederhana: sumber tegangan dan resistor.</p>
+          <div class="circuit-wrap">
+            <svg viewBox="0 0 520 250" role="img" aria-label="Diagram rangkaian tertutup dengan baterai, resistor, dan arah arus konvensional">
+              <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#2878d0"/></marker></defs>
+              <path d="M100 60H200M320 60H420V190H100V60" stroke="#6b879e" stroke-width="4" fill="none" stroke-linejoin="round"/>
+              <path d="M200 60l10-12 12 24 12-24 12 24 12-24 12 24 12-12" stroke="#f4a340" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M100 60V102M100 145V190" stroke="#6b879e" stroke-width="4"/>
+              <path d="M79 111H121M87 135H113" stroke="#2878d0" stroke-width="5" stroke-linecap="round"/>
+              <path d="M130 60H175" stroke="#2878d0" stroke-width="3" marker-end="url(#arrow)"/>
+              <path d="M365 190H410" stroke="#2878d0" stroke-width="3" marker-end="url(#arrow)"/>
+              <text x="100" y="91" font-size="12" fill="#627d98" text-anchor="middle">Sumber</text>
+              <text x="100" y="161" font-size="12" fill="#627d98" text-anchor="middle">DC</text>
+              <text x="260" y="35" font-size="13" font-weight="700" fill="#183b56" text-anchor="middle">Resistor (R)</text>
+              <text x="260" y="91" font-size="12" fill="#9a651e" text-anchor="middle" id="diagramR">6 Ω</text>
+              <text x="260" y="222" font-size="12" fill="#2878d0" text-anchor="middle" id="diagramI">I = 2,00 A</text>
+              <text x="260" y="244" font-size="10" fill="#8298aa" text-anchor="middle">Arah arus konvensional</text>
+              <circle cx="420" cy="60" r="5" fill="#42c6d5"/><circle cx="100" cy="190" r="5" fill="#42c6d5"/>
+            </svg>
+            <p class="circuit-label">Garis menunjukkan jalur rangkaian tertutup. Panah menunjukkan arah arus konvensional.</p>
+          </div>
+          <div class="live-values">
+            <div class="live-value"><span>Tegangan</span><b id="liveV">12</b> <small>V</small></div>
+            <div class="live-value"><span>Hambatan</span><b id="liveR">6</b> <small>Ω</small></div>
+            <div class="live-value"><span>Kuat arus</span><b id="liveI">2,00</b> <small>A</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card graph-card">
+        <div class="graph-head"><div><h3>Grafik hubungan tegangan dan kuat arus</h3><p>Hambatan dibuat tetap sesuai nilai pada pengatur di atas.</p></div><span class="graph-legend">● Data simulasi</span></div>
+        <canvas id="ohmGraph" aria-label="Grafik tegangan terhadap kuat arus" role="img"></canvas>
+        <div class="graph-insight" id="graphInsight">Dengan hambatan tetap 6 Ω, kuat arus meningkat secara linear ketika tegangan bertambah.</div>
+      </div>
+      <div class="explanation" aria-live="polite">
+        <h3>🔎 Analisis hasil percobaan</h3>
+        <p id="explanationText">Ketika tegangan 12 V diberikan pada hambatan 6 Ω, kuat arus yang mengalir adalah 2 A. Jika hambatan dijaga tetap, menaikkan tegangan akan menaikkan kuat arus secara sebanding.</p>
+      </div>
+    </section>
+
+    <section class="card quiz-card">
+      <div class="quiz-top"><div><h3>03. Uji pemahamanmu</h3><p class="subtext" style="margin:4px 0 0">Jawab lima pertanyaan tentang Hukum Ohm.</p></div><span class="step" id="quizCount">SOAL 1 DARI 5</span></div>
+      <div id="quizContent">
+        <div class="quiz-progress"><div id="quizProgress"></div></div>
+        <p class="question" id="questionText"></p>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="quiz-footer"><small id="quizHint">Pilih satu jawaban yang paling tepat.</small><button class="primary-btn" id="nextQuestion" disabled>Soal berikutnya →</button></div>
+      </div>
+      <div class="quiz-result" id="quizResult"><div class="score" id="finalScore">0/5</div><h3 id="resultTitle">Kuis selesai!</h3><p id="resultMessage"></p><button class="primary-btn" id="retryQuiz">Ulangi kuis</button></div>
+    </section>
+  </main>
+
+  <footer><b>OhmLab</b> · Laboratorium Maya IPA untuk SMP<br>Simulasi pembelajaran — gunakan sebagai sarana eksplorasi konsep Hukum Ohm.</footer>
+
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const voltage = $('voltage'), resistance = $('resistance');
+      const voltageRange = $('voltageRange'), resistanceRange = $('resistanceRange');
+      const fmt = (n, digits=2) => Number(n).toLocaleString('id-ID',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+      let V = 12, R = 6, I = 2;
+
+      function validate() {
+        const v = Number(voltage.value), r = Number(resistance.value);
+        let valid = true;
+        if (voltage.value === '' || !Number.isFinite(v) || v < 0 || v > 24) {
+          $('voltageError').textContent = 'Masukkan tegangan antara 0–24 V.'; valid = false;
+        } else $('voltageError').textContent = '';
+        if (resistance.value === '' || !Number.isFinite(r) || r <= 0 || r > 100) {
+          $('resistanceError').textContent = 'Hambatan harus lebih besar dari 0 dan maksimal 100 Ω.'; valid = false;
+        } else $('resistanceError').textContent = '';
+        return valid;
+      }
+      function update() {
+        if (!validate()) { $('resultStatus').textContent = '● Periksa input'; return; }
+        V = Number(voltage.value); R = Number(resistance.value); I = V / R;
+        voltageRange.value = V; resistanceRange.value = R;
+        $('currentResult').textContent = fmt(I) + ' A';
+        $('resultStatus').textContent = V === 0 ? '● Tidak ada arus' : '● Rangkaian aktif';
+        $('liveV').textContent = fmt(V, V % 1 ? 1 : 0);
+        $('liveR').textContent = fmt(R, R % 1 ? 1 : 0);
+        $('liveI').textContent = fmt(I);
+        $('diagramR').textContent = fmt(R, R % 1 ? 1 : 0) + ' Ω';
+        $('diagramI').textContent = 'I = ' + fmt(I) + ' A';
+        const vText = fmt(V, V % 1 ? 1 : 0), rText = fmt(R, R % 1 ? 1 : 0);
+        $('explanationText').textContent = V === 0
+          ? `Saat tegangan sumber 0 V, tidak ada beda potensial yang mendorong arus. Karena itu kuat arus bernilai 0 A meskipun hambatan bernilai ${rText} Ω.`
+          : `Dengan tegangan ${vText} V dan hambatan ${rText} Ω, kuat arus yang diperoleh adalah ${fmt(I)} A. Pada hambatan tetap, kuat arus bertambah sebanding dengan tegangan. Jika tegangan tetap, memperbesar hambatan akan memperkecil kuat arus.`;
+        $('graphInsight').textContent = `Hambatan tetap ${rText} Ω. Setiap kenaikan tegangan akan menaikkan kuat arus secara linear; kemiringan garis menunjukkan 1/R = ${fmt(1/R,3)} A/V.`;
+        drawGraph();
+      }
+      function drawGraph() {
+        const canvas = $('ohmGraph'), rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, rect.width) * dpr;
+        canvas.height = 260 * dpr;
+        const ctx = canvas.getContext('2d'); ctx.scale(dpr,dpr);
+        const w = Math.max(300,rect.width), h = 260;
+        const left=48,right=18,top=17,bottom=39,pw=w-left-right,ph=h-top-bottom;
+        const maxV = Math.max(12, Math.ceil(Math.max(V,1)/4)*4);
+        const maxI = maxV/R || 1;
+        ctx.clearRect(0,0,w,h);
+        ctx.font='11px "Plus Jakarta Sans"'; ctx.fillStyle='#71869a'; ctx.strokeStyle='#e8eef4'; ctx.lineWidth=1;
+        for(let n=0;n<=4;n++){
+          const y=top+ph-(n/4)*ph, x=left+(n/4)*pw;
+          ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+          ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+ph);ctx.stroke();
+          ctx.textAlign='right';ctx.fillText(fmt(maxI*n/4,2),left-8,y+4);
+          ctx.textAlign='center';ctx.fillText(fmt(maxV*n/4,0),x,top+ph+20);
+        }
+        ctx.strokeStyle='#7890a5';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,top+ph);ctx.lineTo(w-right,top+ph);ctx.stroke();
+        ctx.fillStyle='#506b82';ctx.textAlign='center';ctx.font='11px "Plus Jakarta Sans"';ctx.fillText('Tegangan (V)',left+pw/2,h-5);
+        ctx.save();ctx.translate(13,top+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText('Kuat arus (A)',0,0);ctx.restore();
+        ctx.strokeStyle='#2878d0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(left,top+ph);ctx.lineTo(left+pw,top);ctx.stroke();
+        const px=left+(V/maxV)*pw, py=top+ph-(I/(maxI||1))*ph;
+        ctx.fillStyle='#42c6d5';ctx.beginPath();ctx.arc(px,py,6,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+        ctx.fillStyle='#183b56';ctx.textAlign=px> w-90?'right':'left';ctx.font='bold 11px "Plus Jakarta Sans"';
+        ctx.fillText(`(${fmt(V,1)} V; ${fmt(I)} A)`,px+(px>w-90?-10:10),Math.max(top+12,py-12));
+      }
+      voltage.addEventListener('input', () => { if (voltage.value !== '') voltageRange.value=voltage.value; update(); });
+      resistance.addEventListener('input', () => { if (resistance.value !== '') resistanceRange.value=resistance.value; update(); });
+      voltageRange.addEventListener('input', () => { voltage.value=voltageRange.value; update(); });
+      resistanceRange.addEventListener('input', () => { resistance.value=resistanceRange.value; update(); });
+      $('runBtn').addEventListener('click', update);
+      $('resetBtn').addEventListener('click', () => { voltage.value=12;resistance.value=6;update(); });
+      window.addEventListener('resize', drawGraph);
+
+      const questions = [
+        {q:'Apa yang dimaksud dengan tegangan listrik?',a:['Banyaknya muatan yang mengalir setiap detik','Beda potensial listrik antara dua titik','Kemampuan bahan menghambat arus','Energi yang tersimpan dalam resistor'],c:1,e:'Tegangan adalah beda potensial listrik antara dua titik dan satuannya volt (V).'},
+        {q:'Sebuah resistor 4 Ω dihubungkan dengan tegangan 12 V. Berapa kuat arusnya?',a:['0,33 A','3 A','8 A','48 A'],c:1,e:'Gunakan I = V/R = 12/4 = 3 A.'},
+        {q:'Jika tegangan tetap, apa yang terjadi pada kuat arus ketika hambatan diperbesar?',a:['Kuat arus bertambah','Kuat arus berkurang','Kuat arus tetap','Tegangan menjadi nol'],c:1,e:'Arus berbanding terbalik dengan hambatan. Semakin besar R pada V tetap, semakin kecil I.'},
+        {q:'Pada hambatan tetap, hubungan tegangan dan kuat arus adalah ....',a:['Berbanding lurus','Berbanding terbalik','Tidak berhubungan','Selalu bernilai sama'],c:0,e:'Menurut Hukum Ohm, pada hambatan tetap, kenaikan tegangan menyebabkan kuat arus naik secara sebanding.'},
+        {q:'Satuan hambatan listrik dalam SI adalah ....',a:['Ampere','Volt','Ohm','Watt'],c:2,e:'Hambatan listrik memiliki satuan ohm (Ω), sedangkan ampere untuk arus dan volt untuk tegangan.'}
+      ];
+      let qIndex=0, score=0, answered=false;
+      function showQuestion(){
+        answered=false;const q=questions[qIndex];
+        $('quizCount').textContent=`SOAL ${qIndex+1} DARI 5`;
+        $('quizProgress').style.width=`${qIndex/5*100}%`;
+        $('questionText').textContent=q.q;
+        $('options').innerHTML='';
+        q.a.forEach((answer,i)=>{
+          const b=document.createElement('button');b.className='option';b.type='button';b.textContent=String.fromCharCode(65+i)+'. '+answer;
+          b.addEventListener('click',()=>choose(i));$('options').appendChild(b);
+        });
+        $('feedback').className='feedback';$('feedback').textContent='';
+        $('nextQuestion').disabled=true;$('nextQuestion').textContent=qIndex===4?'Lihat hasil':'Soal berikutnya →';
+        $('quizHint').textContent='Pilih satu jawaban yang paling tepat.';
+      }
+      function choose(i){
+        if(answered)return;answered=true;const q=questions[qIndex], buttons=[...$('options').children];
+        buttons.forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add('correct');if(n===i&&i!==q.c)b.classList.add('wrong');});
+        const good=i===q.c;if(good)score++;
+        $('feedback').className='feedback show '+(good?'good':'bad');
+        $('feedback').textContent=(good?'Tepat! ':'Belum tepat. ')+q.e;
+        $('quizProgress').style.width=`${(qIndex+1)/5*100}%`;
+        $('nextQuestion').disabled=false;$('quizHint').textContent=good?'Jawabanmu benar. Lanjutkan!':'Pelajari pembahasannya, lalu lanjutkan.';
+      }
+      $('nextQuestion').addEventListener('click',()=>{
+        if(!answered)return;
+        if(qIndex<4){qIndex++;showQuestion();}
+        else{
+          $('quizContent').style.display='none';$('quizResult').style.display='block';
+          $('finalScore').textContent=`${score}/5`;
+          $('resultTitle').textContent=score===5?'Hebat! Semua jawaban benar.':score>=3?'Bagus, terus tingkatkan!':'Tetap semangat belajar!';
+          $('resultMessage').textContent=score>=4?'Kamu sudah memahami konsep dasar Hukum Ohm dengan baik.': 'Baca kembali materi dan analisis hasil simulasi, kemudian coba kuis sekali lagi.';
+        }
+      });
+      $('retryQuiz').addEventListener('click',()=>{qIndex=0;score=0;$('quizContent').style.display='block';$('quizResult').style.display='none';showQuestion();});
+      update();showQuestion();
+    })();
+  </script>
 </body>
 </html>
